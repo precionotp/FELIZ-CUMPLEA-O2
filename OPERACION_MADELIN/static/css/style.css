@@ -1,0 +1,295 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030711;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.pantalla {
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, #102d65 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #4b102c 0%, transparent 35%),
+        linear-gradient(135deg, #02050d, #10172c, #050811);
+}
+
+.pantalla::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0, 180, 255, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 255, .12) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.pantalla::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00eaff, transparent);
+    box-shadow: 0 0 25px #00eaff;
+    animation: escaner 5s linear infinite;
+    pointer-events: none;
+}
+
+.estado {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #40dfff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #00aaff;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    background: #00ff83;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00ff83;
+    animation: parpadeo 1s infinite;
+}
+
+.codigo {
+    margin-left: auto;
+    color: #ff3b5c;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff1744;
+}
+
+.contenido {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 35px;
+    background: linear-gradient(145deg,
+        rgba(15, 35, 70, .96),
+        rgba(10, 10, 28, .97),
+        rgba(55, 12, 39, .90));
+    border: 1px solid #00c8ff;
+    border-radius: 14px;
+    box-shadow:
+        0 0 15px rgba(0, 200, 255, .5),
+        0 0 45px rgba(0, 100, 255, .2),
+        inset 0 0 25px rgba(0, 160, 255, .08);
+}
+
+.clasificacion {
+    color: #ffd166;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px rgba(255, 209, 102, .5);
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 75px);
+    line-height: 1;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, .3);
+}
+
+h1 span {
+    background: linear-gradient(90deg, #00eaff, #ffffff, #ff4d79);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px #008cff);
+}
+
+.linea {
+    height: 3px;
+    margin: 28px 0;
+    background: linear-gradient(90deg, #00eaff, #8b5cff, #ff315e, transparent);
+    box-shadow: 0 0 15px #00c8ff;
+}
+
+.mensaje {
+    color: #d2e6ff;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.datos {
+    margin-top: 30px;
+    padding: 18px;
+    background: linear-gradient(100deg,
+        rgba(0, 128, 255, .18),
+        rgba(255, 30, 90, .12));
+    border-left: 4px solid #00d9ff;
+    border-right: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 5px;
+}
+
+.datos p {
+    color: #a9c6e8;
+    font-size: 12px;
+    margin: 12px 0;
+    letter-spacing: 1px;
+}
+
+.datos strong {
+    color: #ffd166;
+    margin-left: 8px;
+    text-shadow: 0 0 8px rgba(255, 209, 102, .4);
+}
+
+button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 18px;
+    border: 1px solid #8ceaff;
+    border-radius: 6px;
+    background: linear-gradient(100deg, #006cff, #00b9d9, #703dff);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 153, 255, .4);
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.025);
+    background: linear-gradient(100deg, #ff315e, #ff8a35, #a333ff);
+    box-shadow: 0 0 30px rgba(255, 50, 100, .6);
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.advertencia {
+    color: #ff5378;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+.oculto {
+    display: none;
+}
+
+.expediente {
+    text-align: center;
+    animation: aparecer 1s ease;
+}
+
+.expediente h2,
+#revelacion h2 {
+    color: #42dcff;
+    letter-spacing: 3px;
+    margin: 20px 0;
+    text-shadow: 0 0 15px #008cff;
+}
+
+.foto-marco {
+    width: 220px;
+    height: 270px;
+    margin: 25px auto;
+    padding: 5px;
+    border: 2px solid #ffd166;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00c8ff, #ff315e, #ffd166);
+    box-shadow:
+        0 0 20px #00c8ff,
+        0 0 40px rgba(255, 49, 94, .35);
+}
+
+.foto-marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cumple {
+    color: #ffffff;
+    text-align: center;
+    margin: 30px 0;
+    text-shadow: 0 0 20px #ff4d9d;
+}
+
+#revelacion {
+    text-align: center;
+    animation: aparecer 1.5s ease;
+}
+
+#revelacion .cumple span {
+    background: linear-gradient(90deg, #ffd166, #ff4d9d, #00eaff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px #ff4d9d);
+}
+
+.final {
+    color: #ffd166 !important;
+    margin-top: 30px;
+    text-shadow: 0 0 15px #ff9d00 !important;
+}
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #69bfff;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes parpadeo {
+    50% { opacity: .25; }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes escaner {
+    to { left: 100%; }
+}
+
+@media (max-width: 600px) {
+    .pantalla { padding: 15px; }
+    .contenido { padding: 22px; margin: 45px auto; }
+    .estado { font-size: 9px; }
+    .codigo { font-size: 8px; }
+    h1 { letter-spacing: 2px; }
+    footer { font-size: 8px; line-height: 1.6; }
+}

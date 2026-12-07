@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05080d">
+    <title>OPERACIÓN MADELIN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<main class="pantalla">
+
+    <div class="estado">
+        <span class="punto"></span>
+        CENTRO DE COMANDO
+        <span class="codigo">ARCHIVO CLASIFICADO</span>
+    </div>
+
+    <section class="contenido" id="inicio">
+
+        <p class="clasificacion">UNIDAD ESPECIAL • REPÚBLICA DOMINICANA</p>
+
+        <h1>OPERACIÓN<br><span>MADELIN</span></h1>
+
+        <div class="linea"></div>
+
+        <p class="mensaje">
+            Se ha detectado una operación especial.
+            Una agente ha sido seleccionada para una misión
+            de máxima importancia.
+        </p>
+
+        <div class="datos">
+            <p>EXPEDIENTE: <strong>MD-001</strong></p>
+            <p>ESTADO: <strong>EN ESPERA</strong></p>
+            <p>ACCESO: <strong>RESTRINGIDO</strong></p>
+        </div>
+
+        <button id="iniciar">DESCLASIFICAR EXPEDIENTE</button>
+
+        <p class="advertencia">INFORMACIÓN CONFIDENCIAL</p>
+
+    </section>
+
+    <section class="contenido expediente oculto" id="expediente">
+
+        <p class="clasificacion">EXPEDIENTE DESCLASIFICADO</p>
+
+        <h2>IDENTIDAD CONFIRMADA</h2>
+
+        <div class="foto-marco">
+            <img src="{{ url_for('static', filename='assets/madelin.jpg') }}"
+                 alt="Fotografía de Madelin">
+        </div>
+
+        <div class="datos">
+            <p>AGENTE: <strong>MADELIN</strong></p>
+            <p>CÓDIGO: <strong>MD-001</strong></p>
+            <p>MISIÓN: <strong>MUY ESPECIAL</strong></p>
+            <p>ESTADO: <strong>ACTIVA</strong></p>
+        </div>
+
+        <p class="mensaje">
+            Agente Madelin, ha llegado una comunicación
+            dirigida exclusivamente a usted.
+        </p>
+
+        <button id="revelar">RECIBIR COMUNICACIÓN</button>
+
+    </section>
+
+    <section class="contenido oculto" id="revelacion">
+
+        <p class="clasificacion">MISIÓN COMPLETADA</p>
+
+        <h1 class="cumple">¡FELIZ<br><span>CUMPLEAÑOS!</span></h1>
+
+        <h2>MADELIN</h2>
+
+        <div class="linea"></div>
+
+        <p class="mensaje">
+            Hoy la misión es diferente. No hay investigaciones
+            ni operaciones que resolver. Hoy celebramos a una
+            persona especial.
+        </p>
+
+        <p class="mensaje">
+            Que la vida te regale salud, felicidad, protección
+            y muchos motivos para sonreír. Gracias por tu amistad
+            y por ser esa persona que merece cosas bonitas.
+        </p>
+
+        <h2 class="final">¡MISIÓN: HACERTE SONREÍR!</h2>
+
+    </section>
+
+    <footer>
+        CENTRO DE COMANDO • OPERACIÓN ESPECIAL
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
